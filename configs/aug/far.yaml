@@ -1,0 +1,3 @@
+# "far aug": augmentation for the Omni-3B runs omni3b_r11_aug2, omni3b_enc and omni3b_otts (both classes;
+# stronger noise / reverberation).
+aug: {edge_p: 0.7, pitch_p: 0.3, pitch_cents: 300, noise_bank: data/cache/ext_noise_h2, noise_p: 0.6, noise_snr: {noise: [0, 20]}, rir_bank: [data/cache/ext_rir, data/cache/ext_rir_mit], rir_p: 0.5, dir_bank: data/cache/ext_dir, dir_p: 0.3, codec_p: 0.4, codec_set: ext2, rawboost_algo: 5, rawboost_p: 0.5}

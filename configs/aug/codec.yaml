@@ -1,0 +1,3 @@
+# "codec aug": augmentation for omni3b_codechard, omni3b_otts_cc_b1_rc, gemma3n_otts_cc (both classes;
+# high codec probability over the speech-codec table ext2).
+aug: {edge_p: 0.5, pitch_p: 0.2, pitch_cents: 300, noise_bank: data/cache/ext_noise_h2, noise_p: 0.3, noise_snr: {noise: [5, 25]}, rir_bank: [data/cache/ext_rir, data/cache/ext_rir_mit], rir_p: 0.25, dir_bank: data/cache/ext_dir, dir_p: 0.2, codec_p: 0.85, codec_set: ext2, rawboost_algo: 5, rawboost_p: 0.3}

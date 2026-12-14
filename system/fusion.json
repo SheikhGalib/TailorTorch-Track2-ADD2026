@@ -1,0 +1,76 @@
+{
+ "system": "S36b",
+ "codabench_submission_id": 1083569,
+ "rule": "per member z = (score - thr) / scale; scale = median(dev real score) - thr; CNN ensemble = mean z of the five CNNs; final Z = mean z of the five S36b members; label real iff Z > 0",
+ "statistics": "thr = (1st percentile of dev-real scores + 99th percentile of dev-fake scores) / 2, computed on the official Track 2 dev set only; the CNN ensemble has thr = 0 by construction",
+ "cnn_ensemble": {
+  "members": {
+   "v59": {
+    "thr": 10.4687890625,
+    "scale": 9.5312109375
+   },
+   "v62": {
+    "thr": 10.45734375,
+    "scale": 9.54265625
+   },
+   "v60": {
+    "thr": 10.078603515625,
+    "scale": 9.921396484375
+   },
+   "v68": {
+    "thr": 10.037197265625,
+    "scale": 9.962802734375
+   },
+   "v61": {
+    "thr": 10.7619140625,
+    "scale": 9.2380859375
+   }
+  }
+ },
+ "members": {
+  "cnn_ensemble": {
+   "kind": "cnn_ensemble",
+   "thr": 0.0,
+   "scale": 0.9974906659635303
+  },
+  "omni3b_codechard": {
+   "kind": "omni3b",
+   "thr": 0.3178420257568355,
+   "scale": 3.0018839645385746,
+   "score_args": [
+    "--train-state",
+    "--fp32-embeddings"
+   ]
+  },
+  "omni3b_otts": {
+   "kind": "omni3b",
+   "thr": -0.6243750000000006,
+   "scale": 4.124375000000001,
+   "score_args": [
+    "--train-state",
+    "--bs",
+    "2"
+   ]
+  },
+  "omni3b_otts_cc_b1_rc": {
+   "kind": "omni3b",
+   "thr": 0.1315004348754879,
+   "scale": 3.4296606063842776,
+   "score_args": [
+    "--train-state",
+    "--bs",
+    "2"
+   ]
+  },
+  "gemma3n_otts_cc": {
+   "kind": "gemma3n",
+   "thr": -0.6954394531250001,
+   "scale": 6.259892578125,
+   "score_args": [
+    "--bs",
+    "2"
+   ]
+  }
+ },
+ "score_args_note": "scoring flags that rebuild the exact numerics in which the submitted member scores were written (end of each training run)"
+}

@@ -1,0 +1,8 @@
+# data, intermediate outputs and large weights are not tracked
+data/
+work/
+weights/lm/*/
+weights/cnn/
+__pycache__/
+*.pyc
+.venv/

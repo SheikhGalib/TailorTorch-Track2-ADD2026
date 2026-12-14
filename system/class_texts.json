@@ -1,0 +1,19 @@
+{
+ "method": "E1b: one fixed explanation per predicted class, built from verbatim sections of the training-set reference explanations by coordinate ascent on BERTScore-F1 (training/explanation/coord_text.py)",
+ "args": {
+  "out": "experiments/v12",
+  "device": "cuda",
+  "gpu_frac": 0.25,
+  "pool_n": 2000,
+  "score_n": 256,
+  "top_k": 150,
+  "pairs": 40,
+  "passes": 4,
+  "classes": [
+   "real",
+   "fake"
+  ]
+ },
+ "real": "The full-band spectral energy distribution conforms to natural acoustic principles. High-frequency regions for affricates and fricatives (e.g., in \"cóng,\" \"hòu\") display rich and irregular broadband noise details, with no excessive smoothing observed in the spectral texture. The formant transition trajectories for vowels are continuous, matching the dynamic changes of the human vocal tract. Furthermore, the low-to-mid frequency harmonic structure is clear, and phase coherence remains natural throughout. The fundamental frequency (F0) contour shows natural continuous evolution, accompanied by fine-grained micro-perturbations consistent with physiological features. The transient response of consonants possesses appropriate physical sharpness. The shaping of the energy envelope is highly coordinated with the overall prosodic rhythm and stress distribution of the sentence, with no mechanical or rigid pitch jumps observed. Co-articulation between syllables is consistent with natural speech habits, and semantic boundaries are handled naturally, with no noticeable anomalies. The acoustic characteristics of the recording environment remain highly consistent throughout the entire sample. The transition of the low-level background noise between speech segments and silent gaps is smooth and coherent. No abrupt jumps in the signal-to-noise ratio or localized changes in spatial reverberation characteristics were detected. The speaker's timbre remains highly stable throughout the entire utterance. The global dynamic range is consistent, and no signs of frequency band leakage, coding artifacts, or multi-source splicing were found.",
+ "fake": "Significant over-smoothing is present in the high-frequency bands. In syllables containing fricatives and affricates, such as \"qi\", \"zhu\", and \"chan\", the high-frequency region lacks the irregular frication details and random broadband energy distribution expected in authentic human speech. Additionally, the formant transition trajectories are overly smooth and stable, lacking the minute phase perturbations and non-linear variations that are inevitably introduced by the movement of natural vocal tract organs. The fundamental frequency (F0) contour of the entire sentence exhibits overly regularized characteristics, lacking the fine-grained micro-perturbations driven by physiological mechanisms in natural speech. Additionally, the transient sharpness of consonants is noticeably blunted, lacking a genuine acoustic impulse at the onset of articulation. The energy decay at the end of the sentence appears mechanical and fails to reflect the dynamic process of natural respiratory relaxation. No significant pronunciation anomalies were observed. The recording background exhibits an extremely clean state, completely lacking the background noise and subtle spatial reverberation present in a real acoustic environment. There is abrupt energy suppression at the boundaries between speech and silence segments, lacking the residual breath sounds and ambient noise transitions common in natural recordings. The overall timbre has faint metallic artifacts, and the signal's dynamic range exhibits an unnatural sense of compression."
+}

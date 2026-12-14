@@ -1,0 +1,14 @@
+# CNN members v59 (seed 0) and v62 (seed 1): LCNN, log-CQT front end (24 bins/octave, 50 Hz-8 kHz), one-class head.
+# Trained on data/manifests/r6/train_pseudo_r11.csv (validation dev_pseudo_r11.csv), see training/README.md.
+# Per-clip pre-processing: edge trim, DC removal, loudness normalisation. Duration-balanced, class-balanced sampling.
+# Augmentation (both classes): non-speech noise, room and microphone impulse responses, speech codecs, pitch shift,
+# RawBoost, edge jitter.
+seed: 0
+data: {train: data/manifests/r6/train_pseudo.csv, val: data/manifests/r6/dev_pseudo.csv, crop_sec: 4.0, loudness_norm: true, trim_edges: true, dc_remove: true, dynamic_chunk: {min_sec: 2.0, max_sec: 6.0, dur_bins: [2, 3, 4, 6]}}
+aug: {edge_p: 0.7, pitch_p: 0.3, pitch_cents: 300, noise_bank: data/cache/ext_noise_h2, noise_p: 0.4, noise_snr: {noise: [5, 25]}, rir_bank: [data/cache/ext_rir, data/cache/ext_rir_mit], rir_p: 0.2, dir_bank: data/cache/ext_dir, dir_p: 0.3, codec_p: 0.4, codec_set: ext2, rawboost_algo: 5, rawboost_p: 0.5}
+frontend: {type: cqt, fmin: 50.0, bins_per_octave: 24, n_bins: 175, hop_ms: 10}
+model: {type: lcnn, emb_dim: 160}
+head: {type: oc, scale: 20.0}
+loss: {type: ocsoftmax, m_real: 0.9, m_fake: 0.2, alpha: 20.0}
+specaug: {freq_mask: 10, time_mask: 20, n_freq: 2, n_time: 2}
+train: {epochs: 24, batch_size: 32, optimizer: adam, lr: 0.0005, wd: 0.0001, warmup_epochs: 1, min_lr_ratio: 0.01, balanced: true, num_workers: 6, eval_every: 1, label_smoothing: 0.0, ema: 0.999, sam: null}
